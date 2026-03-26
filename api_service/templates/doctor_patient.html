@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Patient History{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Patient History for {{ patient.name }}</h2>
+    <p>Email: {{ patient.email }}</p>
+    {% if appointments %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Symptoms</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appt in appointments %}
+            <tr>
+                <td>{{ appt.date or '--' }}</td>
+                <td>{{ appt.time or '--' }}</td>
+                <td>{{ appt.status }}</td>
+                <td>
+                    {% for s in appt.symptoms %}
+                        {{ s.replace('_',' ').title() }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No appointment history available.</p>
+    {% endif %}
+    <p><a href="/doctor/dashboard">Back to Dashboard</a></p>
+</div>
+{% endblock %}
